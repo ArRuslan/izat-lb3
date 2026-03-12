@@ -1,8 +1,7 @@
 <?php declare(strict_types=1);
 
-namespace tests;
+namespace Unit;
 
-use BcMath\Number;
 use PHPUnit\Framework\TestCase;
 use src\Calculator;
 use src\CalculatorException;

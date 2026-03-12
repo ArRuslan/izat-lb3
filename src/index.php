@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/Calculator.php';
 use src\Calculator;
+use src\CalculatorException;
 
 if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["operation"]) && isset($_POST["a"]) && isset($_POST["b"])) {
     $a = $_POST["a"];
@@ -9,27 +10,10 @@ if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["operation"]) && isset(
     $op = $_POST["operation"];
 
     $calc = new Calculator();
-    switch($op) {
-        case "add": {
-            $result = $calc->add($a, $b);
-            break;
-        }
-        case "sub": {
-            $result = $calc->subtract($a, $b);
-            break;
-        }
-        case "mul": {
-            $result = $calc->multiply($a, $b);
-            break;
-        }
-        case "div": {
-            $result = $calc->divide($a, $b);
-            break;
-        }
-        default: {
-            $error = "Invalid operation!";
-            break;
-        }
+    try {
+        $result = $calc->calculate($a, $b, $op);
+    } catch(CalculatorException $e) {
+        $error = $e->getMessage();
     }
 }
 ?>
@@ -50,7 +34,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["operation"]) && isset(
             <input type="number" placeholder="First number" name="a" required id="num-a" class="form-control" <?php if (isset($a)) { ?> value="<?php echo $a; ?>" <?php } ?>>
         </div>
 
-        <select name="operation" required class="form-select" aria-label="Operation">
+        <select name="operation" id="operation" required class="form-select" aria-label="Operation">
             <option value="add" <?php if(isset($op) && $op === "add") echo "selected" ?> >Add</option>
             <option value="sub" <?php if(isset($op) && $op === "sub") echo "selected" ?> >Subtract</option>
             <option value="mul" <?php if(isset($op) && $op === "mul") echo "selected" ?> >Multiply</option>
@@ -68,6 +52,12 @@ if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["operation"]) && isset(
             <div class="mb-3">
                 <label for="num-result" class="form-label">Result</label>
                 <input type="number" placeholder="Result" id="num-result" class="form-control" disabled value="<?php echo $result; ?>">
+            </div>
+        <?php } ?>
+
+        <?php if (isset($error)) { ?>
+            <div class="alert alert-danger" role="alert">
+                <?php echo $error; ?>
             </div>
         <?php } ?>
     </form>

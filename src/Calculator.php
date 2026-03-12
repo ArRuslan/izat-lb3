@@ -58,4 +58,14 @@ final class Calculator {
         $result = $num_a->div($num_b);
         return $this->formatNum($result);
     }
+
+    public function calculate(string $a, string $b, string $op): string {
+        switch($op) {
+            case "add": return $this->add($a, $b);
+            case "sub": return $this->subtract($a, $b);
+            case "mul": return $this->multiply($a, $b);
+            case "div": return $this->divide($a, $b);
+            default: throw new CalculatorException("Invalid operation!");
+        }
+    }
 }
