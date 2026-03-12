@@ -28,6 +28,11 @@ final class CalculatorTest extends TestCase {
         $this->assertSame("2", $actual);
     }
 
+    public function testDivFloatOperation(): void {
+        $actual = new Calculator()->divide("1", "2");
+        $this->assertSame("0.500", $actual);
+    }
+
     public function testDivZeroOperation(): void {
         $this->expectException(CalculatorException::class);
         new Calculator()->divide("4", "0");

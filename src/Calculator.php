@@ -19,7 +19,9 @@ final class Calculator {
 
     private function formatNum(Number $num): string {
         if($num->mod(1)->compare(0) != 0) {
-            return "idk";
+            $int_len = strpos($num->value, ".");
+            $sub = substr($num->value, 0, $int_len + 4);
+            return str_pad($sub, $int_len + 4, "0", STR_PAD_RIGHT);
         }
         return $num->value;
     }
