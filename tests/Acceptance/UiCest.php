@@ -6,7 +6,7 @@ namespace Tests\Acceptance;
 
 use Tests\Support\AcceptanceTester;
 
-final class FirstCest {
+final class UiCest {
     public function pageWorks(AcceptanceTester $I) {
         $I->amOnPage("/");
         $I->see("First number");
@@ -69,4 +69,23 @@ final class FirstCest {
         $I->see("Can't divide by zero!");
     }
 
+    public function invalidParamNumberAFail(AcceptanceTester $I) {
+        $I->amOnPage("/");
+        $I->fillField("a", "aasd");
+        $I->fillField("b", "0");
+        $I->selectOption("select#operation", "div");
+        $I->click("Calculate");
+        $I->dontSee("Result");
+        $I->see("Invalid number: aasd");
+    }
+
+    public function invalidParamNumberBFail(AcceptanceTester $I) {
+        $I->amOnPage("/");
+        $I->fillField("a", "123");
+        $I->fillField("b", "qwe");
+        $I->selectOption("select#operation", "add");
+        $I->click("Calculate");
+        $I->dontSee("Result");
+        $I->see("Invalid number: qwe");
+    }
 }
